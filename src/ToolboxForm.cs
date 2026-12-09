@@ -119,7 +119,13 @@ namespace PrinterIpFix
             tp9f.Controls.Add(new TestPrintPanel());
             tabs.TabPages.Add(tp9f);
 
-            // --- 页签 14：说明 ---
+            // --- 页签 14：打印统计 ---
+            TabPage tp9g = new TabPage("打印统计");
+            tp9g.BackColor = Color.White;
+            tp9g.Controls.Add(new StatsPanel());
+            tabs.TabPages.Add(tp9g);
+
+            // --- 页签 15：说明 ---
             TabPage tp9 = new TabPage("说明");
             tp9.BackColor = Color.White;
             tp9.Controls.Add(BuildAbout());

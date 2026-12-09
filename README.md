@@ -21,7 +21,7 @@ Windows 自带的「疑难解答」修不好这类问题，因为它不知道队
 
 ---
 
-## 十四个页签
+## 十五个页签
 
 ### ① 校准 / 队列
 
@@ -217,7 +217,15 @@ PrinterToolbox.exe --ipp-test 192.168.1.100 --send   # 再发一次，看是否�
 
 这一页就是本项目核心结论的可执行版本：**spooler 说「已打印」不等于出纸**。
 
-### ⑭ 说明
+### ⑭ 打印统计
+
+按队列汇总事件日志：打了多少次、合计多少页、报了多少次错、平均每作业多少页，可导出 CSV。
+
+- 页数只取事件正文里真实写着的数字（`Pages printed: N` / `打印页数：N`），**取不到就单独计数**，不做估算——统计里编出来的平均值比没有更有害。
+- 读该日志需要管理员权限；无权限时整表退化成空并明说原因，不会拿 0 条伪装成「没打印过」。
+- 用来回答「这台机器一天到底印多少」「哪台在偷偷报错」。
+
+### ⑮ 说明
 
 使用要点 + 打开程序目录 / 数据目录。
 
@@ -353,7 +361,7 @@ printer-toolbox\
   build-toolbox.ps1          编译 + 可选签名 + 回读校验
   src\
     Program.cs               入口（--dump-ui / --ipp-test / --calibrate / --drvcheck / --drvsearch / --apply-shared 等）
-    ToolboxForm.cs           主窗口：十四个页签
+    ToolboxForm.cs           主窗口：十五个页签
     MainForm.cs              页签①：校准 / 队列
     AddPrinterForm.cs        「添加打印机」对话框（网络 / USB）
     DriverRepairForm.cs      「驱动修复」对话框（联网搜包 / 兼容判定 / 自动换驱动）
@@ -369,6 +377,7 @@ printer-toolbox\
     PortPanel.cs             页签⑫：端口管理（改指新 IP、按端口建队列、删端口）
     BackupPanel.cs           页签⑬：备份迁移（导出/补建/对照打印队列清单）
     TestPrintPanel.cs        页签⑬：打印测试台（测试页 + 页数差 + 事件 307 双重判定）
+    StatsPanel.cs            页签⑭：打印统计（按队列聚合页数/错误，可导出 CSV）
     Spooler.cs               spooler 直连（winspool.drv）：队列属性、作业控制、端口枚举、服务重启
     Ipp2.cs                  IPP 属性轮询与解析（Get-Printer-Attributes / 状态原因 / 介质）
     Snmp.cs                  手写 SNMP v2c（GET/WALK）：sysDescr、耗材、控制台提示
