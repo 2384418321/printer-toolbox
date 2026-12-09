@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace PrinterIpFix
 {
-    /// <summary>打印机工具箱主窗口：十三个页签。</summary>
+    /// <summary>打印机工具箱主窗口：十四个页签。</summary>
     internal sealed class ToolboxForm : Form
     {
         private MainForm embedded;
@@ -113,7 +113,13 @@ namespace PrinterIpFix
             tp9e.Controls.Add(new BackupPanel());
             tabs.TabPages.Add(tp9e);
 
-            // --- 页签 13：说明 ---
+            // --- 页签 13：打印测试台 ---
+            TabPage tp9f = new TabPage("打印测试台");
+            tp9f.BackColor = Color.White;
+            tp9f.Controls.Add(new TestPrintPanel());
+            tabs.TabPages.Add(tp9f);
+
+            // --- 页签 14：说明 ---
             TabPage tp9 = new TabPage("说明");
             tp9.BackColor = Color.White;
             tp9.Controls.Add(BuildAbout());
@@ -204,7 +210,7 @@ namespace PrinterIpFix
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("打印机工具箱　1.0");
             sb.AppendLine();
-            sb.AppendLine("十三个页签，各管一件事：");
+            sb.AppendLine("十四个页签，各管一件事：");
             sb.AppendLine();
             sb.AppendLine("【校准 / 队列】");
             sb.AppendLine("· 扫描本网段，按 UUID / 序列号 / 型号认出网络打印机；队列端口指错地址时一键改到正确 IP。");
@@ -264,6 +270,10 @@ namespace PrinterIpFix
             sb.AppendLine("【备份迁移】");
             sb.AppendLine("· 把本机所有队列（名称 / 驱动 / 端口 / 地址）导出成一行一台的文本清单。");
             sb.AppendLine("· 换机器或重装系统后「从清单补建」：只补缺的，驱动不在本机会明确报出来；也能拿清单和现状对照。");
+            sb.AppendLine();
+            sb.AppendLine("【打印测试台】");
+            sb.AppendLine("· 真发一张测试页，再用两道独立证据判断出没出纸：设备页数计数器前后差、PrintService 事件 307。");
+            sb.AppendLine("· 只有页数真的涨了才算「真出纸」；事件有、页数没动 = 假成功，直接指向驱动语言不被设备接受。");
             sb.AppendLine();
             sb.AppendLine("【关于权限，别浪费时间】");
             sb.AppendLine("· 这个工具不需要常驻管理员：日常校准 IP、改名、打测试页都不需要。");
