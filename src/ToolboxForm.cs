@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace PrinterIpFix
 {
-    /// <summary>打印机工具箱主窗口：四个页签。</summary>
+    /// <summary>打印机工具箱主窗口：十三个页签。</summary>
     internal sealed class ToolboxForm : Form
     {
         private MainForm embedded;
@@ -59,11 +59,65 @@ namespace PrinterIpFix
             tp3.Controls.Add(driverPanel);
             tabs.TabPages.Add(tp3);
 
-            // --- 页签 4：说明 ---
-            TabPage tp4 = new TabPage("说明");
+            // --- 页签 4：队列与作业 ---
+            TabPage tp4 = new TabPage("队列与作业");
             tp4.BackColor = Color.White;
-            tp4.Controls.Add(BuildAbout());
+            tp4.Controls.Add(new QueuePanel());
             tabs.TabPages.Add(tp4);
+
+            // --- 页签 5：设备体检 ---
+            TabPage tp5 = new TabPage("设备体检");
+            tp5.BackColor = Color.White;
+            tp5.Controls.Add(new HealthPanel());
+            tabs.TabPages.Add(tp5);
+
+            // --- 页签 6：一键体检 ---
+            TabPage tp6 = new TabPage("一键体检");
+            tp6.BackColor = Color.White;
+            tp6.Controls.Add(new DoctorPanel());
+            tabs.TabPages.Add(tp6);
+
+            // --- 页签 7：文档预检 ---
+            TabPage tp7 = new TabPage("文档预检");
+            tp7.BackColor = Color.White;
+            tp7.Controls.Add(new DocPanel());
+            tabs.TabPages.Add(tp7);
+
+            // --- 页签 8：RAW 直发 ---
+            TabPage tp8 = new TabPage("RAW 直发");
+            tp8.BackColor = Color.White;
+            tp8.Controls.Add(new RawPrintPanel());
+            tabs.TabPages.Add(tp8);
+
+            // --- 页签 9：局域网发现 ---
+            TabPage tp9b = new TabPage("局域网发现");
+            tp9b.BackColor = Color.White;
+            tp9b.Controls.Add(new ScanPanel());
+            tabs.TabPages.Add(tp9b);
+
+            // --- 页签 10：事件日志 ---
+            TabPage tp9c = new TabPage("事件日志");
+            tp9c.BackColor = Color.White;
+            tp9c.Controls.Add(new EventPanel());
+            tabs.TabPages.Add(tp9c);
+
+            // --- 页签 11：端口管理 ---
+            TabPage tp9d = new TabPage("端口管理");
+            tp9d.BackColor = Color.White;
+            tp9d.Controls.Add(new PortPanel());
+            tabs.TabPages.Add(tp9d);
+
+            // --- 页签 12：备份迁移 ---
+            TabPage tp9e = new TabPage("备份迁移");
+            tp9e.BackColor = Color.White;
+            tp9e.Controls.Add(new BackupPanel());
+            tabs.TabPages.Add(tp9e);
+
+            // --- 页签 13：说明 ---
+            TabPage tp9 = new TabPage("说明");
+            tp9.BackColor = Color.White;
+            tp9.Controls.Add(BuildAbout());
+            tabs.TabPages.Add(tp9);
 
             Controls.Add(tabs);
 
@@ -150,7 +204,7 @@ namespace PrinterIpFix
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("打印机工具箱　1.0");
             sb.AppendLine();
-            sb.AppendLine("四个页签，各管一件事：");
+            sb.AppendLine("十三个页签，各管一件事：");
             sb.AppendLine();
             sb.AppendLine("【校准 / 队列】");
             sb.AppendLine("· 扫描本网段，按 UUID / 序列号 / 型号认出网络打印机；队列端口指错地址时一键改到正确 IP。");
@@ -169,6 +223,47 @@ namespace PrinterIpFix
             sb.AppendLine("· ③ 自动匹配：按型号词元和厂商给每台待装设备挑驱动，给不出就明说「库里没匹配」。");
             sb.AppendLine("· 装驱动：只装本地有 INF 的条目（pnputil /add-driver /install），需要管理员。");
             sb.AppendLine("· 驱动入口：只跳转打印机驱动网的站内搜索页，不代下、不代跑任何第三方安装包。");
+            sb.AppendLine();
+            sb.AppendLine("【队列与作业】");
+            sb.AppendLine("· 左边列本机所有队列（端口、解析出的地址、在用驱动、状态），右边列每台队列的作业。");
+            sb.AppendLine("· 作业可以暂停 / 继续 / 取消；队列可以暂停 / 恢复 / 清空，卡住的作业会标红。");
+            sb.AppendLine("· 「删除失效端口」：端口地址已经对不上时，删掉旧端口和队列，再重新添加。");
+            sb.AppendLine();
+            sb.AppendLine("【设备体检】");
+            sb.AppendLine("· 直接问设备要 IPP 属性和 SNMP 状态：型号、序列号、支持格式、接受新作业、耗材余量、总页数。");
+            sb.AppendLine("· 地址可以手填，也可以「从队列导入」自动把本机所有网络打印机的地址填进去。");
+            sb.AppendLine("· 耗材和各项属性分两列列出来，缺墨、缺纸、不接受作业都标成红色提醒。");
+            sb.AppendLine();
+            sb.AppendLine("【一键体检】");
+            sb.AppendLine("· 一条命令把整台机器的打印子系统查一遍：队列、端口、驱动、IP、网络、作业、权限，逐项给结论和建议。");
+            sb.AppendLine("· 顺手给出能一键修复的动作：重启 Spooler、清掉卡住的作业、设默认打印机（都在页内按钮上）。");
+            sb.AppendLine("· 报告可以导出 HTML / JSON，勾选「打码」后把内网 IP、序列号、主机名换成占位符再导出。");
+            sb.AppendLine();
+            sb.AppendLine("【文档预检】");
+            sb.AppendLine("· 批量看一个目录或一堆文件：格式、页数、生成器、是否加密、是不是扫描件。");
+            sb.AppendLine("· 打印前先过一遍，能提前发现「扫成图片的 PDF」「加密打不开」「页数异常」，不必打到设备才知道。");
+            sb.AppendLine();
+            sb.AppendLine("【RAW 直发】");
+            sb.AppendLine("· 绕过 Windows 队列和驱动，自己带 PJL 语言头把文件直接送到 9100 端口，再用页数差判断是否真的出纸。");
+            sb.AppendLine("· 先「读设备语言」问设备支持什么，再按支持的语言自动挑一个最稳的（JPEG 优先）。");
+            sb.AppendLine("· 注意：语言声明错了设备会直接丢文档 —— 这也是它能在驱动输出语言和设备接受语言对不上时兜底的原因。");
+            sb.AppendLine();
+            sb.AppendLine("【局域网发现】");
+            sb.AppendLine("· 按网段并发扫 9100 / 631 / 515 / 80，命中的再用 SNMP 读型号；只知道「机器在这个网段」时用它定位 IP。");
+            sb.AppendLine("· 双开页面也能用：扫描不写任何配置，纯粹只读探测，随时可停。");
+            sb.AppendLine();
+            sb.AppendLine("【事件日志】");
+            sb.AppendLine("· 读 PrintService/Operational：307 = 作业已交给端口（不等于出纸）、842 = 打印处理器报错。");
+            sb.AppendLine("· 支持只看错误、只看 307/842、导出成文本；读不到时提示需要管理员，并给一键打开事件查看器。");
+            sb.AppendLine();
+            sb.AppendLine("【端口管理】");
+            sb.AppendLine("· 列出全部端口和地址，标出没有队列在用的孤儿端口。");
+            sb.AppendLine("· 「改指到新 IP」= 建新端口 + 把挂在上面的队列整体改挂过去，打印机换地址时一次改完。");
+            sb.AppendLine("· 也能按端口新建队列（选驱动），删除端口前会先检查有没有队列在用。");
+            sb.AppendLine();
+            sb.AppendLine("【备份迁移】");
+            sb.AppendLine("· 把本机所有队列（名称 / 驱动 / 端口 / 地址）导出成一行一台的文本清单。");
+            sb.AppendLine("· 换机器或重装系统后「从清单补建」：只补缺的，驱动不在本机会明确报出来；也能拿清单和现状对照。");
             sb.AppendLine();
             sb.AppendLine("【关于权限，别浪费时间】");
             sb.AppendLine("· 这个工具不需要常驻管理员：日常校准 IP、改名、打测试页都不需要。");

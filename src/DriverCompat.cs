@@ -103,7 +103,7 @@ namespace PrinterIpFix
             return t.Replace("\r", "").Replace("\n", " ").Trim();
         }
 
-        private static string SendPjl(string ip, string command, int timeoutMs)
+        internal static string SendPjl(string ip, string command, int timeoutMs)
         {
             TcpClient client = null;
             try
