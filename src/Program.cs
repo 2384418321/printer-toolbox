@@ -8,6 +8,13 @@ namespace PrinterIpFix
         [STAThread]
         private static void Main(string[] args)
         {
+            // 面板自检：不建窗口，只跑新增页签背后的取数与导出逻辑，确认不抛异常
+            if (args.Length > 0 && args[0] == "--smoke")
+            {
+                Environment.ExitCode = PanelSmoke.Run();
+                return;
+            }
+
             // 布局自检：把窗口在屏幕外建一次，导坐标（不需要可视桌面）
             if (args.Length > 0 && args[0] == "--dump-ui")
             {
